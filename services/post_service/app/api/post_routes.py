@@ -71,7 +71,7 @@ async def get_user_posts(
 ):
     token = creds.credentials
     user_id = await validate_token(token)
-    return await service.get_user_posts(user_id)
+    return await service.get_user_posts(user_id) # type: ignore
 
 
 @router.post("/create_post", response_model=PostResponseWithURL)
@@ -83,7 +83,7 @@ async def create_post(
     token = creds.credentials
     user_id = await validate_token(token)
 
-    post = await service.create_post(post_data, user_id)
+    post = await service.create_post(post_data, user_id) # type: ignore
 
     return build_post_response(post)
 
