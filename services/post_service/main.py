@@ -19,10 +19,7 @@ app = FastAPI(lifespan=lifespan)
 
 @app.exception_handler(AppException)
 async def app_exception_handler(request: Request, exc: AppException):
-    return JSONResponse(
-        status_code=exc.status_code,
-        content={"detail": exc.detail}
-    )
+    return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
 
 
 origins = [
@@ -39,4 +36,4 @@ app.add_middleware(
 )
 
 
-app.include_router(post_routes.router, prefix='/posts', tags=['Posts'])
+app.include_router(post_routes.router, prefix="/posts", tags=["Posts"])

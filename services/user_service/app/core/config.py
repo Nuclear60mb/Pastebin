@@ -26,5 +26,5 @@ class JWTSettings(BaseSettings):
     )
 
 
-database_settings = DatabaseSettings()
-jwt_settings = JWTSettings()
+database_settings = DatabaseSettings()  # type: ignore
+jwt_settings = JWTSettings()  # type: ignore

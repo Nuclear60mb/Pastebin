@@ -5,14 +5,10 @@ from app.core.config import database_settings
 from app.database.models import Base
 
 
-engine = create_async_engine(
-    url=database_settings.DATABASE_URL,
-    echo=True
-)
+engine = create_async_engine(url=database_settings.DATABASE_URL, echo=True)
 
 
-Session = async_sessionmaker(
-    bind=engine, class_=AsyncSession, expire_on_commit=False)
+Session = async_sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)
 
 
 async def create_database():

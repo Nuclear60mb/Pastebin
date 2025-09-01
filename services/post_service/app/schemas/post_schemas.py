@@ -15,7 +15,20 @@ class PostUpdate(BaseModel):
     content: Optional[str] = None
 
 
-class PostResponse(BaseModel):
+class PostResponseFull(BaseModel):
+    id: uuid.UUID
+    title: str
+    content: str
+    object_key: str
+    unique_hash: str
+    author_id: uuid.UUID
+    created_at: datetime
+    updated_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class PostResponseShort(BaseModel):
     id: uuid.UUID
     title: str
     content: str
@@ -25,11 +38,13 @@ class PostResponse(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-class PostResponseWithURL(PostResponse):
+
+class PostResponseWithURL(PostResponseShort):
     short_url: str
 
+
 class PaginatedPostsResponse(BaseModel):
-    items: list[PostResponse]
+    items: list[PostResponseShort]
     limit: int
     offset: int
     total: int

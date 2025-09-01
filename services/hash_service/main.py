@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 import asyncio
 
-from app.api import hash_routes 
+from app.api import hash_routes
 from app.worker.hash_generator import HashGenerator
 
 
@@ -22,8 +22,8 @@ async def lifespan(app: FastAPI):
         except asyncio.CancelledError:
             pass
 
-app = FastAPI(lifespan=lifespan)
 
+app = FastAPI(lifespan=lifespan)
 
 
 origins = [
@@ -40,4 +40,4 @@ app.add_middleware(
 )
 
 
-app.include_router(hash_routes.router, prefix='/posts', tags=['Posts'])
+app.include_router(hash_routes.router, prefix="/posts", tags=["Posts"])

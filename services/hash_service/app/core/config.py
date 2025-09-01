@@ -17,4 +17,4 @@ class DatabaseSettings(BaseSettings):
     )
 
 
-database_settings = DatabaseSettings()
+database_settings = DatabaseSettings() # type: ignore

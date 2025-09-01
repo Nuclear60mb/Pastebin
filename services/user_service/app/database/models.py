@@ -10,7 +10,7 @@ class Base(DeclarativeBase):
 
 
 class User(SQLAlchemyBaseUserTableUUID, Base):
-    __tablename__ = 'users'
+    __tablename__ = "users"
 
     username: Mapped[str] = mapped_column(String(30), nullable=True)
     user_bio: Mapped[str] = mapped_column(String(1024), nullable=True)
