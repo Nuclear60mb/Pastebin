@@ -26,7 +26,7 @@ class Post(Base):
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
     )
     title: Mapped[str] = mapped_column(String(50), index=True)
-    content: Mapped[str] = mapped_column(String(1024))
+    object_key: Mapped[str] = mapped_column(String, unique=True, nullable=False)
 
     author_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True))
 

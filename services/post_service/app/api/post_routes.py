@@ -7,7 +7,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from app.schemas.post_schemas import (
     PostUpdate,
     PostCreate,
-    PostResponse,
+    PostResponseShort,
     PostResponseWithURL,
     PaginatedPostsResponse,
 )
@@ -33,13 +33,14 @@ def build_post_response(post) -> PostResponseWithURL:
     )
 
 
-@router.get("/user_post/{post_id}", response_model=PostResponse)
+@router.get("/user_post/{post_id}", response_model=PostResponseShort)
 async def get_post_by_id(
     post_id: UUID, service: PostService = Depends(get_post_service)
 ):
     return await service.get_post_by_id(post_id)
 
-@router.get("/user_post_hash/{post_hash}", response_model=PostResponse)
+
+@router.get("/user_post_hash/{post_hash}", response_model=PostResponseShort)
 async def get_post_by_hash(
     post_hash: str, service: PostService = Depends(get_post_service)
 ):
@@ -55,23 +56,23 @@ async def get_posts(
     limit: int = Query(10, ge=1, le=100),
     offset: int = Query(0, ge=0),
 ):
-    items, total = await service.get_all_posts(offset=offset, limit=limit)
+    response = await service.get_all_posts(offset=offset, limit=limit)
     return {
-        "items": [PostResponse.model_validate(item) for item in items],
-        "limit": limit,
-        "offset": offset,
-        "total": total,
+        "items": [PostResponseShort.model_validate(item) for item in response.items],
+        "limit": response.limit,
+        "offset": response.offset,
+        "total": response.total,
     }
 
 
-@router.get("/user_posts", response_model=List[PostResponse])
+@router.get("/user_posts", response_model=List[PostResponseShort])
 async def get_user_posts(
     creds: HTTPAuthorizationCredentials = Depends(bearer_scheme),
     service: PostService = Depends(get_post_service),
 ):
     token = creds.credentials
     user_id = await validate_token(token)
-    return await service.get_user_posts(user_id) # type: ignore
+    return await service.get_user_posts(user_id)  # type: ignore
 
 
 @router.post("/create_post", response_model=PostResponseWithURL)
@@ -83,12 +84,12 @@ async def create_post(
     token = creds.credentials
     user_id = await validate_token(token)
 
-    post = await service.create_post(post_data, user_id) # type: ignore
+    post = await service.create_post(post_data, user_id)  # type: ignore
 
     return build_post_response(post)
 
 
-@router.put("/update_post/{post_id}", response_model=PostResponse)
+@router.put("/update_post/{post_id}", response_model=PostResponseShort)
 async def update_post(
     post_id: UUID,
     post_update: PostUpdate,

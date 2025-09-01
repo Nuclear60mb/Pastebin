@@ -86,10 +86,46 @@ services:
     networks:
       - pastebin_network
 
+  blob_storage_service:
+    build:
+      context: ./blob_storage_service
+      dockerfile: Dockerfile
+    container_name: blob_storage_service
+    environment:
+      - AWS_ACCES_KEY_ID=admin
+      - AWS_SECRET_ACCESS_KEY=admin12345
+      - ENDPOINT_URL=http://minio:9000
+      - BUCKET_NAME=pastebin
+      - REGION_NAME=us-east-1
+    volumes:
+      - ./blob_storage_service:/app
+    working_dir: /app
+    ports:
+      - "8004:8000"
+    networks:
+      - pastebin_network
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  minio:
+    image: minio/minio
+    container_name: minio
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: admin12345
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    networks:
+      - pastebin_network
+
 volumes:
   redis_data:
   users_data:
   posts_data:
+  minio_data:
 
 networks:
   pastebin_network:

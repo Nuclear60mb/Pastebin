@@ -10,7 +10,5 @@ def get_post_repository(db: AsyncSession = Depends(get_db)):
     return PostRepository(db)
 
 
-def get_post_service(
-        repo: PostRepository = Depends(get_post_repository)
-):
+def get_post_service(repo: PostRepository = Depends(get_post_repository)):
     return PostService(repo)

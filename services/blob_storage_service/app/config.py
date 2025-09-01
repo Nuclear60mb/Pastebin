@@ -8,9 +8,9 @@ class S3Config(BaseSettings):
     BUCKET_NAME: str
     REGION_NAME: str
 
-
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8", extra="ignore"
     )
 
-s3_config = S3Config() # type: ignore
+
+s3_config = S3Config()  # type: ignore

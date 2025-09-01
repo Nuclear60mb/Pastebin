@@ -1,5 +1,3 @@
-
-
 from app.repository.blob_repository import BlobRepository
 
 
@@ -20,9 +18,9 @@ class S3Service:
     async def download_file(self, file_name: str) -> str:
         file_url = await self.repo.generate_presigned_url(file_name)
         return file_url
-    
+
     async def delete_file(self, file_name: str) -> None:
         return await self.repo.delete_file(file_name)
-    
+
     async def get_all_files(self) -> None:
-        return await self.repo.get_all_files() # type: ignore
+        return await self.repo.get_all_files()  # type: ignore

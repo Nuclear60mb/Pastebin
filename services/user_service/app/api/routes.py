@@ -24,7 +24,7 @@ async def validate_token(
         payload = jwt.decode(
             token, secret_key, algorithms=[algorithm], audience="fastapi-users:auth"
         )
-        user_id = payload.get('sub')
+        user_id = payload.get("sub")
         return user_id
     except jwt.PyJWTError:
         raise HTTPException(status_code=401, detail="Invalid token")
