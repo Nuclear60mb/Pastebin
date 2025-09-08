@@ -86,3 +86,7 @@
 ## 👨‍💻 Author
 - [Github](https://github.com/Nuclear60mb)
 - [LinkedIn](https://www.linkedin.com/in/alexander-botko/)
+
+
+## License
+This project is licensed under the MIT License. See the [LICENSE](https://github.com/Nuclear60mb/Pastebin/blob/main/LICENSE) file for details.
