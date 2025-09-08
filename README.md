@@ -71,7 +71,7 @@
 - Storage Service: [http://localhost:8004/docs](http://localhost:8004/docs)
 
 
-##🛠 Roadmap / TODO
+## 🛠 Roadmap / TODO
 ⏳ Cover services with unit and integration tests
 
 ⏳ Implement caching of popular posts with Redis
