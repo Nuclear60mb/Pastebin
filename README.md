@@ -36,16 +36,18 @@
    curl -X POST http://localhost:8001/users/register \
     -H "Content-Type: application/json" \
     -d '{
-      "username": "some_username"
-      "gender": "male"
+      "username": "some_username",
+      "gender": "male",
       "email": "test@example.com",
-      "password": "strongpassword"
+      "password": "strongpassword",
+      }'
 
   2. Authorization
      ```bash
      curl -X POST http://localhost:8001/auth/jwt/login \
       -H "Content-Type: application/x-www-form-urlencoded" \
-      -d "username=test@example.com&password=strongpassword"
+      -d '{
+         "username=test@example.com&password=strongpassword"
       }'
 
   3. Creating a post
